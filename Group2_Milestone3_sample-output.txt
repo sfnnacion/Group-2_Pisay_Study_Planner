@@ -1,0 +1,36 @@
+====Main Menu====1. Add Task2. Display3. Edit0. Exit
+1
+How many tasks would you like to add?
+2
+Enter task name
+math aa
+Enter deadline
+6
+Enter difficulty
+4
+Enter task name
+english ila
+Enter deadline
+9
+Enter difficulty
+2
+====Main Menu====1. Add Task2. Display3. Edit0. Exit
+2
+math aa | Priority: 0.571428571428571
+english ila | Priority: 0.2
+====Main Menu====1. Add Task2. Display3. Edit0. Exit
+3
+Which task would you like to edit?
+math aa
+New Deadline
+4
+New Difficulty
+5
+====Main Menu====1. Add Task2. Display3. Edit0. Exit
+2
+math aa | Priority: 1
+english ila | Priority: 0.2
+====Main Menu====1. Add Task2. Display3. Edit0. Exit
+0
+Bye! Study well, Iskolar!
+

@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Group2_Milestone3"/>
+        <attribute name="authors" value="Stacey"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-03 01:16:39 am"/>
+        <attribute name="created" value="U3RhY2V5O0xBUFRPUC04NkY3U1NQRTsyMDI2LTA1LTAyOzAyOjUwOjIwIHBtOzMwMTA="/>
+        <attribute name="edited" value="U3RhY2V5O0xBUFRPUC04NkY3U1NQRTsyMDI2LTA1LTAzOzAxOjE2OjM5IGFtOzQ7MzExOA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="TASKS" type="String" array="True" size="100"/>
+            <declare name="deadlines" type="Integer" array="True" size="100"/>
+            <declare name="difficulty" type="Integer" array="True" size="100"/>
+            <declare name="priority" type="Real" array="True" size="100"/>
+            <declare name="choice" type="String" array="False" size=""/>
+            <assign variable="choice" expression="&quot;&quot;"/>
+            <declare name="count" type="Integer" array="False" size=""/>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="search" type="String" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <while expression="choice != &quot;0&quot;">
+                <output expression="&quot;====Main Menu====&quot; &amp; ToChar(13) &amp; &quot;1. Add Task&quot; &amp; ToChar(13) &amp; &quot;2. Display&quot; &amp; ToChar(13) &amp; &quot;3. Edit&quot; &amp; ToChar(13) &amp; &quot;0. Exit&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == &quot;1&quot;">
+                    <then>
+                        <output expression="&quot;How many tasks would you like to add?&quot;" newline="True"/>
+                        <input variable="n"/>
+                        <for variable="i" start="count" end="(count + n - 1)" direction="inc" step="1">
+                            <output expression="&quot;Enter task name&quot;" newline="True"/>
+                            <input variable="TASKS[i]"/>
+                            <output expression="&quot;Enter deadline&quot;" newline="True"/>
+                            <input variable="deadlines[i]"/>
+                            <output expression="&quot;Enter difficulty&quot;" newline="True"/>
+                            <input variable="difficulty[i]"/>
+                            <assign variable="priority[i]" expression="difficulty[i] / (deadlines[i] + 1)"/>
+                        </for>
+                        <assign variable="count" expression="count + n"/>
+                    </then>
+                    <else>
+                        <if expression="choice == &quot;2&quot;">
+                            <then>
+                                <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                    <output expression="TASKS[i] &amp; &quot; | Priority: &quot; &amp; priority[i]" newline="True"/>
+                                </for>
+                            </then>
+                            <else>
+                                <if expression="choice == &quot;3&quot;">
+                                    <then>
+                                        <output expression="&quot;Which task would you like to edit?&quot;" newline="True"/>
+                                        <input variable="search"/>
+                                        <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                            <if expression="TASKS[i] == search">
+                                                <then>
+                                                    <output expression="&quot;New Deadline&quot;" newline="True"/>
+                                                    <input variable="deadlines[i]"/>
+                                                    <output expression="&quot;New Difficulty&quot;" newline="True"/>
+                                                    <input variable="difficulty[i]"/>
+                                                    <assign variable="priority[i]" expression="difficulty[i] / (deadlines[i] + 1)"/>
+                                                </then>
+                                                <else/>
+                                            </if>
+                                        </for>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == &quot;0&quot;">
+                                            <then>
+                                                <output expression="&quot;Bye! Study well, Iskolar!&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Invalid choice&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+</flowgorithm>
